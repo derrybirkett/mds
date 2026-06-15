@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "mds",
-  "homepage": "https://YOUR_DEPLOYMENT_URL",
+  "homepage": "https://designdna-lemon.vercel.app",
   "items": [
     {
       "name": "mds-theme",

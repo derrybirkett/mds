@@ -8,11 +8,11 @@ Dialog, Input…) then renders in the MDS style, in light and dark.
 This repo publishes that theme as a **shadcn registry item** at:
 
 ```
-https://<your-mds-deployment>/r/mds-theme.json
+https://designdna-lemon.vercel.app/r/mds-theme.json
 ```
 
-> Replace `<your-mds-deployment>` with the deployed URL (or `http://localhost:3000`
-> while running `npm run dev` here). For production, deploy this repo to Vercel.
+> That is the live production deployment. While developing this repo locally you can
+> also point at `http://localhost:3000/r/mds-theme.json` (`npm run dev`).
 
 ---
 
@@ -25,7 +25,7 @@ Check with `npx shadcn@latest --version` and that `globals.css` uses
 ### Option A — direct URL
 
 ```bash
-npx shadcn@latest add https://<your-mds-deployment>/r/mds-theme.json
+npx shadcn@latest add https://designdna-lemon.vercel.app/r/mds-theme.json
 ```
 
 This rewrites the CSS variables in the project's `globals.css` (`:root` and `.dark`)
@@ -38,7 +38,7 @@ In the consumer's `components.json`:
 ```json
 {
   "registries": {
-    "@mds": "https://<your-mds-deployment>/r/{name}.json"
+    "@mds": "https://designdna-lemon.vercel.app/r/{name}.json"
   }
 }
 ```
