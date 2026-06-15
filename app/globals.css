@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ * Monospace Design System (MDS) — design tokens
+ *
+ * Tokens are exposed as CSS custom properties on :root and remapped
+ * for dark mode. Tailwind v4 utilities are wired to these vars via
+ * the @theme inline block below, so `bg-surface`, `text-muted`,
+ * `rounded-lg`, `shadow-md`, `p-lg`, etc. all resolve to tokens.
+ * ------------------------------------------------------------------ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Color — warm paper neutrals + one calm accent (light) */
+  --mds-bg: #f7f6f3;
+  --mds-bg-subtle: #f0eee9;
+  --mds-surface: #fffefb;
+  --mds-surface-2: #fbfaf7;
+  --mds-text: #222019;
+  --mds-text-muted: #6d685f;
+  --mds-text-subtle: #9c968b;
+  --mds-border: rgba(34, 32, 25, 0.08);
+  --mds-border-strong: rgba(34, 32, 25, 0.14);
+
+  --mds-accent: #4f5bd5;
+  --mds-accent-hover: #4450c4;
+  --mds-accent-contrast: #ffffff;
+  --mds-accent-subtle: rgba(79, 91, 213, 0.1);
+
+  --mds-success: #2f8a5b;
+  --mds-warning: #b3791a;
+  --mds-danger: #c5483f;
+
+  --mds-focus: #4f5bd5;
+
+  /* Spacing — 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Radius — 8 / 12 / 16 / 24 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Motion — 100 / 200 / 300 */
+  --motion-fast: 100ms;
+  --motion-base: 200ms;
+  --motion-slow: 300ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Shadows — xs / sm / md / lg (soft, calm) */
+  --shadow-xs: 0 1px 2px rgba(28, 25, 18, 0.05);
+  --shadow-sm: 0 1px 3px rgba(28, 25, 18, 0.06), 0 1px 2px rgba(28, 25, 18, 0.04);
+  --shadow-md: 0 6px 16px rgba(28, 25, 18, 0.08), 0 2px 4px rgba(28, 25, 18, 0.04);
+  --shadow-lg: 0 16px 40px rgba(28, 25, 18, 0.12), 0 4px 10px rgba(28, 25, 18, 0.05);
+
+  /* Typography roles */
+  --text-display-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --text-display-line: 1.05;
+  --text-display-weight: 600;
+  --text-display-tracking: -0.025em;
+
+  --text-heading-size: 1.375rem;
+  --text-heading-line: 1.25;
+  --text-heading-weight: 600;
+  --text-heading-tracking: -0.015em;
+
+  --text-body-size: 1rem;
+  --text-body-line: 1.55;
+  --text-body-weight: 400;
+  --text-body-tracking: 0em;
+
+  --text-label-size: 0.75rem;
+  --text-label-line: 1.3;
+  --text-label-weight: 500;
+  --text-label-tracking: 0.08em;
+
+  --text-caption-size: 0.8125rem;
+  --text-caption-line: 1.45;
+  --text-caption-weight: 400;
+  --text-caption-tracking: 0em;
+}
+
+/* Dark mode — soft warm charcoal, lifted accent for contrast */
+.dark {
+  --mds-bg: #1a1917;
+  --mds-bg-subtle: #151412;
+  --mds-surface: #232220;
+  --mds-surface-2: #2b2a27;
+  --mds-text: #f3f1ec;
+  --mds-text-muted: #a8a39a;
+  --mds-text-subtle: #756f66;
+  --mds-border: rgba(255, 255, 255, 0.08);
+  --mds-border-strong: rgba(255, 255, 255, 0.16);
+
+  --mds-accent: #8b95f0;
+  --mds-accent-hover: #9ba4f4;
+  --mds-accent-contrast: #16151a;
+  --mds-accent-subtle: rgba(139, 149, 240, 0.16);
+
+  --mds-success: #5cc08a;
+  --mds-warning: #e0b057;
+  --mds-danger: #f0837a;
+
+  --mds-focus: #8b95f0;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6), 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Wire tokens into Tailwind's theme so utilities resolve to them. */
+@theme inline {
+  --color-bg: var(--mds-bg);
+  --color-bg-subtle: var(--mds-bg-subtle);
+  --color-surface: var(--mds-surface);
+  --color-surface-2: var(--mds-surface-2);
+  --color-text: var(--mds-text);
+  --color-muted: var(--mds-text-muted);
+  --color-subtle: var(--mds-text-subtle);
+  --color-border: var(--mds-border);
+  --color-border-strong: var(--mds-border-strong);
+  --color-accent: var(--mds-accent);
+  --color-accent-hover: var(--mds-accent-hover);
+  --color-accent-contrast: var(--mds-accent-contrast);
+  --color-accent-subtle: var(--mds-accent-subtle);
+  --color-success: var(--mds-success);
+  --color-warning: var(--mds-warning);
+  --color-danger: var(--mds-danger);
+
+  --spacing-2xs: var(--space-2xs);
+  --spacing-xs: var(--space-xs);
+  --spacing-sm: var(--space-sm);
+  --spacing-md: var(--space-md);
+  --spacing-lg: var(--space-lg);
+  --spacing-xl: var(--space-xl);
+  --spacing-2xl: var(--space-2xl);
+  --spacing-3xl: var(--space-3xl);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+
+  --font-sans: var(--font-mds-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mds-mono), ui-monospace, "SF Mono", monospace;
+
+  --default-transition-duration: var(--motion-base);
+  --default-transition-timing-function: var(--ease-out);
+}
+
+/* Restore the default container scale explicitly. Our spacing tokens reuse
+ * t-shirt names (md, lg, 2xl, 3xl…) which otherwise shadow the named
+ * `max-w-*` / `w-*` values; defining --container-* keeps those correct. */
+@theme {
+  --container-3xs: 16rem;
+  --container-2xs: 18rem;
+  --container-xs: 20rem;
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-xl: 36rem;
+  --container-2xl: 42rem;
+  --container-3xl: 48rem;
+  --container-4xl: 56rem;
+  --container-5xl: 64rem;
+  --container-6xl: 72rem;
+  --container-7xl: 80rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--mds-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--mds-bg);
+    color: var(--mds-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-line);
+    /* Soft paper texture: a barely-there warm vignette for atmosphere. */
+    background-image: radial-gradient(
+      120% 120% at 50% 0%,
+      color-mix(in oklab, var(--mds-accent) 4%, transparent) 0%,
+      transparent 42%
+    );
+    background-attachment: fixed;
+  }
+
+  /* Calm, visible focus ring for keyboard users only. */
+  :focus-visible {
+    outline: 2px solid var(--mds-focus);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  ::selection {
+    background-color: var(--mds-accent-subtle);
+    color: var(--mds-text);
+  }
+
+  /* Honour reduced-motion: motion should never get in the way. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Thin, unobtrusive scrollbars in keeping with the calm aesthetic. */
+@layer utilities {
+  .scrollbar-calm {
+    scrollbar-width: thin;
+    scrollbar-color: var(--mds-border-strong) transparent;
+  }
+  .scrollbar-calm::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-calm::-webkit-scrollbar-thumb {
+    background-color: var(--mds-border-strong);
+    border-radius: var(--radius-full);
+  }
+  .scrollbar-calm::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}

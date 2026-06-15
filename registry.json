@@ -1,0 +1,62 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "mds",
+  "homepage": "https://YOUR_DEPLOYMENT_URL",
+  "items": [
+    {
+      "name": "mds-theme",
+      "type": "registry:theme",
+      "title": "Monospace Design System Theme",
+      "description": "Maps shadcn/ui semantic CSS variables onto MDS tokens. Light + dark.",
+      "cssVars": {
+        "theme": {
+          "font-sans": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+          "font-mono": "\"JetBrains Mono\", ui-monospace, \"SF Mono\", monospace",
+          "radius": "1rem"
+        },
+        "light": {
+          "background": "#f7f6f3",
+          "foreground": "#222019",
+          "card": "#fffefb",
+          "card-foreground": "#222019",
+          "popover": "#fffefb",
+          "popover-foreground": "#222019",
+          "primary": "#4f5bd5",
+          "primary-foreground": "#ffffff",
+          "secondary": "#fbfaf7",
+          "secondary-foreground": "#222019",
+          "muted": "#f0eee9",
+          "muted-foreground": "#6d685f",
+          "accent": "#fbfaf7",
+          "accent-foreground": "#222019",
+          "destructive": "#c5483f",
+          "destructive-foreground": "#ffffff",
+          "border": "#e7e3dd",
+          "input": "#e7e3dd",
+          "ring": "#4f5bd5"
+        },
+        "dark": {
+          "background": "#1a1917",
+          "foreground": "#f3f1ec",
+          "card": "#232220",
+          "card-foreground": "#f3f1ec",
+          "popover": "#232220",
+          "popover-foreground": "#f3f1ec",
+          "primary": "#8b95f0",
+          "primary-foreground": "#16151a",
+          "secondary": "#2b2a27",
+          "secondary-foreground": "#f3f1ec",
+          "muted": "#151412",
+          "muted-foreground": "#a8a39a",
+          "accent": "#2b2a27",
+          "accent-foreground": "#f3f1ec",
+          "destructive": "#f0837a",
+          "destructive-foreground": "#16151a",
+          "border": "#34322e",
+          "input": "#34322e",
+          "ring": "#8b95f0"
+        }
+      }
+    }
+  ]
+}

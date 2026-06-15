@@ -1,0 +1,11 @@
+export { AppShell } from "./AppShell";
+export { SettingsScreen } from "./SettingsScreen";
+export { ProfileScreen } from "./ProfileScreen";
+export { ListDetail } from "./ListDetail";
+export { SearchScreen } from "./SearchScreen";
+export { CommandBar } from "./CommandBar";
+export { AIChatScreen } from "./AIChatScreen";
+export { EmptyState } from "./EmptyState";
+export { LoadingState } from "./LoadingState";
+export { DashboardTemplate } from "./DashboardTemplate";
+export { patterns, type PatternEntry, type PatternFrame } from "./registry";
