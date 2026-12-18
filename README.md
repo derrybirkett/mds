@@ -79,6 +79,23 @@ with a system-preference fallback.
 Push to a Git repo and import into Vercel — zero configuration. The default Next.js
 build settings apply.
 
+## Use the theme in a shadcn/ui project
+
+MDS publishes its look as a shadcn registry theme, so existing shadcn components
+take on the MDS colours, radius and type in light and dark:
+
+```bash
+npx shadcn@latest add https://mds.monospace.studio/r/mds-theme.json
+```
+
+See [docs/consuming-with-shadcn.md](./docs/consuming-with-shadcn.md). Need a whole
+app front end in this style (login, app shell, projects, billing, team)? That's
+[Monokit](https://monospace.studio/products/monokit).
+
+## Licence
+
+MIT. See [LICENSE](./LICENSE).
+
 ---
 
 A starting point, not a rulebook. Fork it, retune the tokens, and make it yours.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "mds",
-  "homepage": "https://designdna-lemon.vercel.app",
+  "homepage": "https://mds.monospace.studio",
   "items": [
     {
       "name": "mds-theme",

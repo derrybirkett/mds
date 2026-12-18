@@ -8,7 +8,7 @@ Dialog, Input…) then renders in the MDS style, in light and dark.
 This repo publishes that theme as a **shadcn registry item** at:
 
 ```
-https://designdna-lemon.vercel.app/r/mds-theme.json
+https://mds.monospace.studio/r/mds-theme.json
 ```
 
 > That is the live production deployment. While developing this repo locally you can
@@ -25,7 +25,7 @@ Check with `npx shadcn@latest --version` and that `globals.css` uses
 ### Option A — direct URL
 
 ```bash
-npx shadcn@latest add https://designdna-lemon.vercel.app/r/mds-theme.json
+npx shadcn@latest add https://mds.monospace.studio/r/mds-theme.json
 ```
 
 This rewrites the CSS variables in the project's `globals.css` (`:root` and `.dark`)
@@ -38,7 +38,7 @@ In the consumer's `components.json`:
 ```json
 {
   "registries": {
-    "@mds": "https://designdna-lemon.vercel.app/r/{name}.json"
+    "@mds": "https://mds.monospace.studio/r/{name}.json"
   }
 }
 ```
